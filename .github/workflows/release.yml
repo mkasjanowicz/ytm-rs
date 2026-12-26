@@ -41,6 +41,7 @@ jobs:
   # nothing new to build one from.
   prepare:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       version: ${{ steps.v.outputs.version }}
       nightly: ${{ steps.v.outputs.nightly }}
@@ -88,6 +89,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.skip != 'true'
     runs-on: windows-latest
+    timeout-minutes: 60
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       YTM_NIGHTLY: ${{ needs.prepare.outputs.nightly }}
@@ -154,6 +156,7 @@ jobs:
     if: needs.prepare.outputs.skip != 'true'
     # The oldest supported Ubuntu, so the binary runs on older glibc too.
     runs-on: ubuntu-22.04
+    timeout-minutes: 60
     env:
       VERSION: ${{ needs.prepare.outputs.version }}
       YTM_NIGHTLY: ${{ needs.prepare.outputs.nightly }}
@@ -208,6 +211,7 @@ jobs:
     needs: prepare
     if: needs.prepare.outputs.skip != 'true'
     runs-on: macos-latest
+    timeout-minutes: 60
     env:
       MACOSX_DEPLOYMENT_TARGET: "11.0"
       VERSION: ${{ needs.prepare.outputs.version }}
@@ -271,6 +275,7 @@ jobs:
     if: github.ref_type == 'tag' && needs.prepare.outputs.nightly == ''
     needs: [prepare, windows, linux, macos]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/download-artifact@v5
         with:
@@ -294,6 +299,7 @@ jobs:
     if: needs.prepare.outputs.nightly != ''
     needs: [prepare, windows, linux, macos]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:

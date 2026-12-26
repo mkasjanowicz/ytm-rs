@@ -27,6 +27,7 @@ jobs:
         # The same runners the release job builds on.
         os: [windows-latest, ubuntu-22.04]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
 
