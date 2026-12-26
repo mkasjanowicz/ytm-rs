@@ -98,21 +98,6 @@ fn square_crop(opts: &str) -> bool {
     parts.iter().any(|p| p.strip_prefix('s').is_some_and(|n| n.parse::<u32>().is_ok())) || matches!((num('w'), num('h')), (Some(w), Some(h)) if w == h)
 }
 
-#[cfg(test)]
-mod sized_tests {
-    use super::sized;
-
-    #[test]
-    fn square_crops_stay_cropped() {
-        let base = "https://yt3.ggpht.com/abc";
-        assert_eq!(sized(&format!("{base}=w120-h120-p-l90-rj"), 544), format!("{base}=w544-h544-p-l90-rj"));
-        assert_eq!(sized(&format!("{base}=s88-c-k-c0x00ffffff-no-rj"), 544), format!("{base}=w544-h544-p-l90-rj"));
-        // Album art doesn't ask, and a wide banner isn't squared.
-        assert_eq!(sized("https://lh3.googleusercontent.com/x=w120-h120-l90-rj", 544), "https://lh3.googleusercontent.com/x=w544-h544-l90-rj");
-        assert_eq!(sized("https://lh3.googleusercontent.com/x=w1440-h600-p-l90-rj", 544), "https://lh3.googleusercontent.com/x=w544-h544-l90-rj");
-    }
-}
-
 /// What a card or shelf item opens.
 #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum Target {
@@ -157,4 +142,19 @@ pub struct Chip {
     /// Browse params selecting this mood; `None` clears the filter.
     pub params: Option<String>,
     pub selected: bool,
+}
+
+#[cfg(test)]
+mod sized_tests {
+    use super::sized;
+
+    #[test]
+    fn square_crops_stay_cropped() {
+        let base = "https://yt3.ggpht.com/abc";
+        assert_eq!(sized(&format!("{base}=w120-h120-p-l90-rj"), 544), format!("{base}=w544-h544-p-l90-rj"));
+        assert_eq!(sized(&format!("{base}=s88-c-k-c0x00ffffff-no-rj"), 544), format!("{base}=w544-h544-p-l90-rj"));
+        // Album art doesn't ask, and a wide banner isn't squared.
+        assert_eq!(sized("https://lh3.googleusercontent.com/x=w120-h120-l90-rj", 544), "https://lh3.googleusercontent.com/x=w544-h544-l90-rj");
+        assert_eq!(sized("https://lh3.googleusercontent.com/x=w1440-h600-p-l90-rj", 544), "https://lh3.googleusercontent.com/x=w544-h544-l90-rj");
+    }
 }

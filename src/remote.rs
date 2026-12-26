@@ -211,6 +211,7 @@ fn socket_config() -> WebSocketConfig {
 }
 
 /// `Err` when the request comes from a browser (`Origin` set). The socket then answers 403.
+#[allow(clippy::result_large_err)] // the signature is set by the handshake callback
 fn reject_browser_origin(request: &Request, response: Response) -> Result<Response, ErrorResponse> {
     if request.headers().contains_key(http::header::ORIGIN) {
         return Err(http::Response::builder()
